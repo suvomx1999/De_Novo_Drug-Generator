@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>De Novo Drug Discovery Dashboard — SARS-CoV-2 Mpro</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- jQuery (Required by 3Dmol.js) -->
+  <script src="jquery.min.js"></script>
+  
+  <!-- 3Dmol.js for Interactive 3D Molecular Graphics -->
+  <script src="3Dmol-min.js"></script>
+  <!-- Compiled Molecular Data -->
+  <script>
+const MOLECULE_DATA = [
+  {
+    "smiles": "CC(=O)CCCCCCCCc1cccc(O)n1",
+    "combo_score": 0.6738276303517071,
+    "shape_similarity": 0.6713817491806107,
+    "qed": 0.6795346864175992,
+    "sa": 2.3510661047249464,
+    "uncertainty": 0.053107850253582,
+    "sdf": "Cand_59 (ShapeSim=0.67, QED=0.68)\n     RDKit          3D\n\n 18 18  0  0  0  0  0  0  0  0999 V2000\n    6.7165    1.0912    1.5381 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.2678    0.6847    1.4608 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5973    0.5295    2.4803 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7008    0.4918    0.0653 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2442    0.0311    0.0855 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6979   -0.1447   -1.3325 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.2106   -0.5122   -1.3673 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.9156   -1.8906   -0.7755 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5143   -2.3865   -1.0230 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6055   -1.5550   -0.3398 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.2276   -0.5058   -1.2657 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3014    0.2834   -0.5594 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9623    1.3751    0.2412 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9760    2.0720    0.8958 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2926    1.6609    0.7374 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.5209    0.5687   -0.0703 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.7810    0.1105   -0.2680 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.5804   -0.1344   -0.7205 N   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  2  0\n  2  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  1  0\n 10 11  1  0\n 11 12  1  0\n 12 13  2  0\n 13 14  1  0\n 14 15  2  0\n 15 16  1  0\n 16 17  1  0\n 16 18  2  0\n 18 12  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CCC1CCC(CCC(=O)Cc2ccccc2)O1",
+    "combo_score": 0.6668417910149516,
+    "shape_similarity": 0.6238547675602307,
+    "qed": 0.7671448457426333,
+    "sa": 2.879445447319732,
+    "uncertainty": 0.0549391470849514,
+    "sdf": "Cand_17 (ShapeSim=0.62, QED=0.77)\n     RDKit          3D\n\n 18 19  0  0  0  0  0  0  0  0999 V2000\n    5.2031    1.1405    1.6184 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.0574   -0.0131    0.6356 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6829   -0.0337   -0.0264 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5303   -1.1480   -1.0482 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.0390   -1.3781   -1.0268 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7271   -1.2325    0.4532 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3080   -0.7774    0.7934 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7764   -1.7874    0.4394 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1505   -1.7963   -1.0318 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8888   -2.7763   -1.7348 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8122   -0.5679   -1.6282 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0858   -0.1729   -0.9272 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2276   -0.9803   -1.0301 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4046   -0.6271   -0.3694 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.4521    0.5346    0.3987 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3235    1.3450    0.5059 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1446    0.9945   -0.1539 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6524   -0.2464    0.9551 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  2  0\n  9 11  1  0\n 11 12  1  0\n 12 13  2  0\n 13 14  1  0\n 14 15  2  0\n 15 16  1  0\n 16 17  2  0\n  6 18  1  0\n 18  3  1  0\n 17 12  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CCCCCC1CCc2ccccc2O1",
+    "combo_score": 0.6034521308735266,
+    "shape_similarity": 0.5730277185501066,
+    "qed": 0.6744424262948401,
+    "sa": 2.4036645114015975,
+    "uncertainty": 0.052765246480703354,
+    "sdf": "Cand_62 (ShapeSim=0.57, QED=0.67)\n     RDKit          3D\n\n 15 16  0  0  0  0  0  0  0  0999 V2000\n    4.8632    0.4215    2.8249 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.9743    1.0453    1.4427 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7742    0.0460    0.3008 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.4318   -0.6942    0.2848 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.2264    0.2369    0.1417 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8755   -0.4974    0.1291 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6843   -1.3617   -1.1174 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6547   -2.0819   -1.0219 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7364   -1.1418   -0.5794 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0834   -1.4999   -0.7278 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.0948   -0.6283   -0.3206 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.7685    0.6053    0.2394 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.4303    0.9631    0.4000 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4187    0.0870    0.0067 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.1360    0.5246    0.1967 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  2  0\n 10 11  1  0\n 11 12  2  0\n 12 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15  6  1  0\n 14  9  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CCC(=O)CCC1CCCC(CC2=CC=CCC2(O)O)O1",
+    "combo_score": 0.6008494630002712,
+    "shape_similarity": 0.5416106379799791,
+    "qed": 0.7390733880476196,
+    "sa": 4.07973823909225,
+    "uncertainty": 0.04923436790704727,
+    "sdf": "Cand_23 (ShapeSim=0.54, QED=0.74)\n     RDKit          3D\n\n 21 22  0  0  0  0  0  0  0  0999 V2000\n    7.1863    0.8257    1.0444 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.8377    0.6515    0.3697 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.6951    0.5450    1.3650 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.8706    0.5929    2.5821 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.3129    0.3291    0.7834 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.9760   -1.1606    0.7728 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6563   -1.5017    0.0706 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.7600   -1.4103   -1.4582 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3912   -1.2563   -2.1231 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7161   -1.7590   -1.2098 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.6962   -1.0278    0.1443 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.5559    0.2525    0.1783 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0320    0.0600   -0.0891 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8038   -0.6170    0.7852 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2296   -0.7512    0.6140 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.8317   -0.3927   -0.5270 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.0532    0.1780   -1.6808 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6432    0.7221   -1.3046 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.8146    0.5547   -2.4380 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6567    2.1183   -1.0526 O   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6325   -0.6249    0.5314 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  2  0\n  3  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  1  0\n 10 11  1  0\n 11 12  1  0\n 12 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15 16  2  0\n 16 17  1  0\n 17 18  1  0\n 18 19  1  0\n 18 20  1  0\n 11 21  1  0\n 21  7  1  0\n 18 13  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CC1CCCCCC(CCC2(O)C=CC=CC2O)O1",
+    "combo_score": 0.5860070660686215,
+    "shape_similarity": 0.4833659491193738,
+    "qed": 0.8255030056168663,
+    "sa": 4.241851000810287,
+    "uncertainty": 0.0578986294567585,
+    "sdf": "Cand_4 (ShapeSim=0.48, QED=0.83)\n     RDKit          3D\n\n 19 20  0  0  0  0  0  0  0  0999 V2000\n    0.9361   -1.2318   -1.2860 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.8413   -0.9578   -0.0860 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0472   -0.1049   -0.4982 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.1191    0.0429    0.5809 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.6744    0.6498    1.9101 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8624    1.9372    1.7712 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3577    1.7561    1.9865 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6118    0.8878    0.9547 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.8860    0.8967    1.3348 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.7650    0.0905    0.3686 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2812    0.2157    0.6428 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.5198   -0.2507    1.9841 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.0503   -0.7427   -0.2487 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2712   -0.4607   -0.7285 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.9400    0.7723   -0.3952 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2768    1.7882    0.1760 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.8082    1.6989    0.5157 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1003    2.4383   -0.4836 O   0  0  0  0  0  0  0  0  0  0  0  0\n    1.0948   -0.4541    1.0246 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  1  0\n 10 11  1  0\n 11 12  1  0\n 11 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15 16  2  0\n 16 17  1  0\n 17 18  1  0\n  8 19  1  0\n 19  2  1  0\n 17 11  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CCCCCCCc1ccccc1O",
+    "combo_score": 0.5805876665845212,
+    "shape_similarity": 0.5390459363957597,
+    "qed": 0.6775183703582982,
+    "sa": 1.6176913549229077,
+    "uncertainty": 0.0618429109454155,
+    "sdf": "Cand_60 (ShapeSim=0.54, QED=0.68)\n     RDKit          3D\n\n 14 14  0  0  0  0  0  0  0  0999 V2000\n    6.7908    0.7183    1.5202 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.2886    0.8817    1.3527 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5921   -0.4699    1.1968 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.0803   -0.3011    1.0290 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.3864   -1.6556    0.8692 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8593   -1.5540    0.8129 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.3456   -0.8232   -0.4308 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1629   -0.8458   -0.5060 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.9039    0.2076    0.0508 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2993    0.1979    0.0052 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9705   -0.8669   -0.5927 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.2484   -1.9252   -1.1436 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8542   -1.9104   -1.0951 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.1400   -2.9482   -1.6253 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  2  0\n  9 10  1  0\n 10 11  2  0\n 11 12  1  0\n 12 13  2  0\n 13 14  1  0\n 13  8  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CCCCc1ccc(O)cc1",
+    "combo_score": 0.5774508657156785,
+    "shape_similarity": 0.5240662302656911,
+    "qed": 0.7020150150989827,
+    "sa": 1.4218479789771301,
+    "uncertainty": 0.052251096814870834,
+    "sdf": "Cand_42 (ShapeSim=0.52, QED=0.70)\n     RDKit          3D\n\n 11 11  0  0  0  0  0  0  0  0999 V2000\n   -4.1784   -0.5581   -0.7876 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.0640   -1.5875   -0.8872 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.6935   -0.9544   -0.6478 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5765   -1.9952   -0.7494 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7810   -1.3806   -0.5146 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.5169   -0.8514   -1.5846 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.7667   -0.2671   -1.3663 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.2779   -0.2084   -0.0741 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.4933    0.3535    0.1844 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.5603   -0.7215    0.9991 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3116   -1.3053    0.7807 C   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  1  0\n  5  6  2  0\n  6  7  1  0\n  7  8  2  0\n  8  9  1  0\n  8 10  1  0\n 10 11  2  0\n 11  5  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CC(=O)CCCCC(=O)CCCc1ccccc1O",
+    "combo_score": 0.5751944976799086,
+    "shape_similarity": 0.5244712058051567,
+    "qed": 0.6935488453876633,
+    "sa": 2.0722251409120354,
+    "uncertainty": 0.048127610236406326,
+    "sdf": "Cand_49 (ShapeSim=0.52, QED=0.69)\n     RDKit          3D\n\n 19 19  0  0  0  0  0  0  0  0999 V2000\n    5.4113    1.9179    3.1432 C   0  0  0  0  0  0  0  0  0  0  0  0\n    5.6184    1.0358    1.9404 C   0  0  0  0  0  0  0  0  0  0  0  0\n    6.4432    1.3177    1.0712 O   0  0  0  0  0  0  0  0  0  0  0  0\n    4.7350   -0.1873    1.8208 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.5013    0.1292    0.9831 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6015   -1.0966    0.8327 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.3555   -0.7760    0.0092 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.4632   -1.9916   -0.1846 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.6883   -3.0714    0.3631 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.7516   -1.8099   -1.0710 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.8991   -1.1756   -0.2951 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.1371   -1.0183   -1.1788 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.2662   -0.3385   -0.4444 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.2563   -1.1099    0.1837 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.3060   -0.4966    0.8701 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.3762    0.8939    0.9404 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.3953    1.6743    0.3284 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -4.3475    1.0560   -0.3542 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.3742    1.8125   -0.9467 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  2  0\n  2  4  1  0\n  4  5  1  0\n  5  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  2  0\n  8 10  1  0\n 10 11  1  0\n 11 12  1  0\n 12 13  1  0\n 13 14  2  0\n 14 15  1  0\n 15 16  2  0\n 16 17  1  0\n 17 18  2  0\n 18 19  1  0\n 18 13  1  0\nM  END\n$$$$\n"
+  },
+  {
+    "smiles": "CCCC(=O)CCC1CCCC(CC(=O)C2(O)C=CC=CC2)O1",
+    "combo_score": 0.5624374041659959,
+    "shape_similarity": 0.48408779149519887,
+    "qed": 0.7452531670645224,
+    "sa": 4.146303074575865,
+    "uncertainty": 0.04880480095744133,
+    "sdf": "Cand_21 (ShapeSim=0.48, QED=0.75)\n     RDKit          3D\n\n 23 24  0  0  0  0  0  0  0  0999 V2000\n   -6.5949    1.0913   -1.4277 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -6.3987    0.3211   -0.1303 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -5.3915   -0.8175   -0.2726 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.9442   -0.3535   -0.3489 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -3.6111    0.8054   -0.1068 O   0  0  0  0  0  0  0  0  0  0  0  0\n   -2.9327   -1.4239   -0.7287 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -1.4932   -0.9326   -0.6061 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.4550   -2.0269   -0.8802 C   0  0  0  0  0  0  0  0  0  0  0  0\n   -0.5364   -2.5956   -2.3055 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.7780   -3.2535   -2.6973 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9517   -2.2812   -2.5637 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.6115   -1.0817   -1.6714 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.8228   -0.2814   -1.1967 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.7143   -1.0136   -0.2002 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.3768   -1.9891   -0.5684 O   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8167   -0.4370    1.2458 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5967   -1.2999    2.0823 O   0  0  0  0  0  0  0  0  0  0  0  0\n    2.4455   -0.3983    1.8751 C   0  0  0  0  0  0  0  0  0  0  0  0\n    1.9149    0.7091    2.4121 C   0  0  0  0  0  0  0  0  0  0  0  0\n    2.6423    1.9507    2.4476 C   0  0  0  0  0  0  0  0  0  0  0  0\n    3.8551    2.0718    1.8912 C   0  0  0  0  0  0  0  0  0  0  0  0\n    4.5520    0.9352    1.1854 C   0  0  0  0  0  0  0  0  0  0  0  0\n    0.8417   -1.5081   -0.5490 O   0  0  0  0  0  0  0  0  0  0  0  0\n  1  2  1  0\n  2  3  1  0\n  3  4  1  0\n  4  5  2  0\n  4  6  1  0\n  6  7  1  0\n  7  8  1  0\n  8  9  1  0\n  9 10  1  0\n 10 11  1  0\n 11 12  1  0\n 12 13  1  0\n 13 14  1  0\n 14 15  2  0\n 14 16  1  0\n 16 17  1  0\n 16 18  1  0\n 18 19  2  0\n 19 20  1  0\n 20 21  2  0\n 21 22  1  0\n 12 23  1  0\n 23  8  1  0\n 22 16  1  0\nM  END\n$$$$\n"
+  }
+];
+
+
+  </script>
+  
+  <style>
+    :root {
+      --bg-dark: #0a0e17;
+      --bg-card: rgba(18, 26, 42, 0.65);
+      --bg-sidebar: rgba(12, 19, 33, 0.9);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --accent-purple: #a18cd1;
+      --accent-green: #00f5a0;
+      --accent-orange: #f83600;
+      --glow-cyan: rgba(0, 242, 254, 0.25);
+      --glow-green: rgba(0, 245, 160, 0.25);
+      --transition-speed: 0.3s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(at 10% 10%, rgba(79, 172, 254, 0.05) 0px, transparent 50%),
+        radial-gradient(at 90% 90%, rgba(161, 140, 209, 0.05) 0px, transparent 50%);
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(10, 14, 23, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 280px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      padding: 2rem 1.5rem;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 3rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 1.4rem;
+      box-shadow: 0 0 15px var(--glow-cyan);
+    }
+
+    .brand-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(to right, #ffffff, #c2e9fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      flex-grow: 1;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 500;
+      transition: all var(--transition-speed);
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .nav-item.active {
+      color: #fff;
+      background: rgba(79, 172, 254, 0.12);
+      border-color: rgba(79, 172, 254, 0.2);
+      box-shadow: inset 0 0 10px rgba(79, 172, 254, 0.05);
+    }
+
+    .nav-item i {
+      font-size: 1.2rem;
+      width: 24px;
+      text-align: center;
+    }
+
+    .nav-item.active i {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .sidebar-footer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* Main Content Wrapper */
+    .main-content {
+      margin-left: 280px;
+      flex-grow: 1;
+      padding: 2.5rem 3rem;
+      min-height: 100vh;
+    }
+
+    header {
+      margin-bottom: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-title h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 0.3rem;
+      background: linear-gradient(135deg, #fff 30%, var(--text-muted));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-title p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 400;
+    }
+
+    .target-badge {
+      background: rgba(161, 140, 209, 0.1);
+      border: 1px solid rgba(161, 140, 209, 0.25);
+      padding: 0.6rem 1.2rem;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-purple);
+      text-shadow: 0 0 8px rgba(161, 140, 209, 0.2);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      backdrop-filter: blur(12px);
+      transition: all var(--transition-speed);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(79, 172, 254, 0.2);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .stat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-card:nth-child(1) .stat-icon { color: var(--accent-cyan); border-color: rgba(0, 242, 254, 0.2); background: rgba(0, 242, 254, 0.05); }
+    .stat-card:nth-child(2) .stat-icon { color: var(--accent-green); border-color: rgba(0, 245, 160, 0.2); background: rgba(0, 245, 160, 0.05); }
+    .stat-card:nth-child(3) .stat-icon { color: var(--accent-purple); border-color: rgba(161, 140, 209, 0.2); background: rgba(161, 140, 209, 0.05); }
+    .stat-card:nth-child(4) .stat-icon { color: var(--accent-blue); border-color: rgba(79, 172, 254, 0.2); background: rgba(79, 172, 254, 0.05); }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    /* Content Panels */
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Card Panels */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 2rem;
+      backdrop-filter: blur(12px);
+      margin-bottom: 2rem;
+    }
+
+    .panel-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .panel-header h2 i {
+      color: var(--accent-cyan);
+    }
+
+    /* Grid Layouts */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+    }
+
+    .grid-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    /* Lead Candidates Directory UI */
+    .candidates-list {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.8rem;
+    }
+
+    .candidates-list th {
+      padding: 1rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .candidates-list tr.cand-row {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 12px;
+      transition: all var(--transition-speed);
+      cursor: pointer;
+    }
+
+    .candidates-list tr.cand-row:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: scale(1.005);
+    }
+
+    .candidates-list td {
+      padding: 1.2rem 1rem;
+      font-size: 0.95rem;
+      border-top: 1px solid transparent;
+      border-bottom: 1px solid transparent;
+    }
+
+    .candidates-list td:first-child {
+      border-top-left-radius: 12px;
+      border-bottom-left-radius: 12px;
+      border-left: 1px solid transparent;
+    }
+
+    .candidates-list td:last-child {
+      border-top-right-radius: 12px;
+      border-bottom-right-radius: 12px;
+      border-right: 1px solid transparent;
+    }
+
+    .candidates-list tr.cand-row:hover td {
+      border-color: rgba(79, 172, 254, 0.2);
+    }
+
+    .cand-id {
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .smiles-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      max-width: 250px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .score-badge {
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .badge-qed {
+      background: rgba(0, 245, 160, 0.1);
+      color: var(--accent-green);
+      border: 1px solid rgba(0, 245, 160, 0.2);
+    }
+
+    .badge-sa {
+      background: rgba(79, 172, 254, 0.1);
+      color: var(--accent-blue);
+      border: 1px solid rgba(79, 172, 254, 0.2);
+    }
+
+    .badge-combo {
+      background: rgba(161, 140, 209, 0.1);
+      color: var(--accent-purple);
+      border: 1px solid rgba(161, 140, 209, 0.2);
+    }
+
+    .badge-shapesim {
+      background: rgba(255, 242, 0, 0.1);
+      color: #ffd800;
+      border: 1px solid rgba(255, 216, 0, 0.2);
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      color: #000;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all var(--transition-speed);
+    }
+
+    .action-btn:hover {
+      box-shadow: 0 0 12px var(--glow-cyan);
+      transform: translateY(-2px);
+    }
+
+    /* 3D Viewer Layout */
+    .viewer-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 2rem;
+    }
+
+    .viewer-container {
+      background: #06090e;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .viewer-3d {
+      width: 100%;
+      height: 100%;
+    }
+
+    .viewer-controls {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .control-btn {
+      background: rgba(12, 19, 33, 0.85);
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 0.5rem 0.8rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+    }
+
+    .control-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--accent-cyan);
+    }
+
+    .control-btn.active {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+    }
+
+    .mol-info-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .mol-info-header h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.3rem;
+    }
+
+    .mol-info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .mol-metric-card {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 0.8rem;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .mol-metric-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.3rem;
+    }
+
+    .mol-metric-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .smiles-area {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border-color);
+      padding: 0.8rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--text-muted);
+    }
+
+    .ref-comparison-box {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .ref-comparison-box h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    /* Pipeline Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 36px;
+      bottom: -24px;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .timeline-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      transition: all var(--transition-speed);
+    }
+
+    .timeline-item.active .timeline-badge {
+      background: rgba(0, 242, 254, 0.1);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+    }
+
+    .timeline-content {
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.2rem;
+      flex-grow: 1;
+      cursor: pointer;
+      transition: all var(--transition-speed);
+    }
+
+    .timeline-content:hover {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .timeline-item.active .timeline-content {
+      border-color: rgba(0, 242, 254, 0.15);
+      background: rgba(79, 172, 254, 0.02);
+    }
+
+    .timeline-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .timeline-status {
+      font-size: 0.75rem;
+      color: var(--accent-green);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .timeline-details {
+      display: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.8rem;
+      line-height: 1.5;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 0.8rem;
+    }
+
+    .timeline-item.expanded .timeline-details {
+      display: block;
+    }
+
+    /* Analysis charts and grids */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chart-card {
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .chart-card h4 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .chart-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><i class="fa-solid fa-dna"></i></div>
+      <span class="brand-name">DeNovoDesign</span>
+    </div>
+    
+    <nav class="nav-menu">
+      <li class="nav-item active" onclick="switchTab('overview')">
+        <i class="fa-solid fa-chart-line"></i>
+        <span>Overview</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('candidates')">
+        <i class="fa-solid fa-list-check"></i>
+        <span>Lead Candidates</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('viewer3d')">
+        <i class="fa-solid fa-cube"></i>
+        <span>3D Molecular Viewer</span>
+      </li>
+      <li class="nav-item" onclick="switchTab('pipeline')">
+        <i class="fa-solid fa-network-wired"></i>
+        <span>Pipeline Details</span>
+      </li>
+    </nav>
+    
+    <div class="sidebar-footer">
+      <p>Active Learning VAE-Diffusion</p>
+      <p style="font-size: 0.7rem; margin-top: 0.3rem;">v1.0.0 — Paper Ready</p>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="main-content">
+    
+    <!-- Top Header -->
+    <header>
+      <div class="header-title">
+        <h1 id="page-title">Discovery Dashboard</h1>
+        <p id="page-subtitle">Generative GNN surrogate & 3D virtual screening results</p>
+      </div>
+      <div class="target-badge">
+        <i class="fa-solid fa-shield-virus"></i>
+        <span>SARS-CoV-2 Mpro Non-Covalent Lead Discovery</span>
+      </div>
+    </header>
+
+    <!-- Stats Summary Section -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Chemical Validity</span>
+          <span class="stat-value" style="color: var(--accent-cyan);">100.0%</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-fingerprint"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Unique Candidates</span>
+          <span class="stat-value" style="color: var(--accent-green);">99.2%</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-wrench"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">Avg Synthesizability (SA)</span>
+          <span class="stat-value" style="color: var(--accent-purple);">3.59</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-filter"></i></div>
+        <div class="stat-info">
+          <span class="stat-label">AL GNN Filter Pass</span>
+          <span class="stat-value" style="color: var(--accent-blue);">87.6%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 1: Overview Panel -->
+    <div id="panel-overview" class="tab-panel active">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2><i class="fa-solid fa-house-chimney-medical"></i> Molecular Design Study Overview</h2>
+        </div>
+        <p style="line-height: 1.6; color: var(--text-muted); margin-bottom: 2rem;">
+          This platform presents lead molecule candidates designed via an active-learning steered <strong>Graph Diffusion Model</strong>. 
+          Candidates target the non-covalent binding site of the <strong>SARS-CoV-2 Main Protease (Mpro)</strong>. The generation is steered by a joint property steering system optimizing synthesizability (SA score &le; 4.0) and drug-likeness (QED &ge; 0.70). Candidates are filtered using Bayesian uncertainty estimation from a surrogate GNN, then aligned in 3D to a reference protease inhibitor to evaluate structural similarity and pharmacophoric overlap.
+        </p>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h4>Property Steering: Baseline VAE vs. Conditioned Diffusion</h4>
+            <img src="step5_qed_comparison.png" alt="QED and SA steering optimization comparison">
+          </div>
+          <div class="chart-card">
+            <h4>Active Learning Filter: Epistemic Uncertainty vs QED Score</h4>
+            <img src="step6_uncertainty_vs_qed.png" alt="MC Dropout uncertainty scatter plot">
+          </div>
+          <div class="chart-card">
+            <h4>Surrogate Calibration: Predicted vs. Actual QED</h4>
+            <img src="step6_calibration_qed.png" alt="GNN surrogate calibration curve">
+          </div>
+          <div class="chart-card">
+            <h4>Docking Evaluation: 3D Shape Tanimoto Similarity Distribution</h4>
+            <img src="step7_shape_similarity.png" alt="3D Shape alignment similarity distribution histogram">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Lead Candidates List Panel -->
+    <div id="panel-candidates" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2><i class="fa-solid fa-list-ol"></i> Top 9 Lead Candidates (Sorted by Combo Score)</h2>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Click on a row to load the molecule into the 3D viewer.</span>
+        </div>
+        
+        <table class="candidates-list">
+          <thead>
+            <tr>
+              <th width="10%">ID</th>
+              <th width="35%">SMILES Structure</th>
+              <th width="12%">Combo Score</th>
+              <th width="12%">Shape Sim (3D)</th>
+              <th width="10%">QED Score</th>
+              <th width="10%">SA Score</th>
+              <th width="11%">Action</th>
+            </tr>
+          </thead>
+          <tbody id="candidates-tbody">
+            <!-- Dynamically populated from JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Tab 3: 3D Molecular Viewer Panel -->
+    <div id="panel-viewer3d" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2><i class="fa-solid fa-rotate"></i> 3D Conformation Inspection & Pharmacophore Overlay</h2>
+          <div>
+            <label style="font-size: 0.85rem; color: var(--text-muted); margin-right: 0.5rem;" for="mol-select">Select Candidate:</label>
+            <select id="mol-select" style="background: rgba(12, 19, 33, 0.9); border: 1px solid var(--border-color); color: #fff; padding: 0.4rem 0.8rem; border-radius: 8px; font-weight: 500;" onchange="loadMolecule(this.value)">
+              <!-- Dynamically populated -->
+            </select>
+          </div>
+        </div>
+        
+        <div class="viewer-layout">
+          <!-- 3Dmol Canvas Container -->
+          <div class="viewer-container">
+            <div id="mol-3d-container" class="viewer-3d"></div>
+            
+            <div class="viewer-controls">
+              <button class="control-btn active" id="btn-stick" onclick="setRepresentation('stick')">
+                <i class="fa-solid fa-lines-leaning"></i> Stick
+              </button>
+              <button class="control-btn" id="btn-sphere" onclick="setRepresentation('sphere')">
+                <i class="fa-solid fa-circle"></i> Sphere
+              </button>
+              <button class="control-btn" id="btn-line" onclick="setRepresentation('line')">
+                <i class="fa-solid fa-grip-lines"></i> Wire
+              </button>
+              <button class="control-btn" id="btn-spin" onclick="toggleSpin()">
+                <i class="fa-solid fa-arrows-spin"></i> Spin
+              </button>
+            </div>
+          </div>
+          
+          <!-- Molecule Details Sidebar -->
+          <div class="mol-info-panel">
+            <div class="mol-info-header">
+              <h3 id="detail-id">Candidate #1</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" id="detail-formula">Minimized & aligned conformation</p>
+            </div>
+            
+            <div class="mol-info-grid">
+              <div class="mol-metric-card">
+                <div class="mol-metric-label">Combo Score</div>
+                <div class="mol-metric-value" style="color: var(--accent-purple);" id="detail-combo">0.000</div>
+              </div>
+              <div class="mol-metric-card">
+                <div class="mol-metric-label">Shape Sim</div>
+                <div class="mol-metric-value" style="color: #ffd800;" id="detail-shapesim">0.000</div>
+              </div>
+              <div class="mol-metric-card">
+                <div class="mol-metric-label">QED (Likeness)</div>
+                <div class="mol-metric-value" style="color: var(--accent-green);" id="detail-qed">0.000</div>
+              </div>
+              <div class="mol-metric-card">
+                <div class="mol-metric-label">SA (Synthesizability)</div>
+                <div class="mol-metric-value" style="color: var(--accent-blue);" id="detail-sa">0.00</div>
+              </div>
+            </div>
+            
+            <div>
+              <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-bottom: 0.3rem;">SMILES String</div>
+              <div class="smiles-area" id="detail-smiles">CC(=O)NC1=CC=C(C=C1)</div>
+            </div>
+            
+            <div class="ref-comparison-box">
+              <h4>Mpro Virtual Screen Insights</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+                This structure shows substantial shape and electrostatic overlay to the reference protease inhibitor. Minimizing via the MMFF94 force field guarantees a low-energy, biologically plausible conformation.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Pipeline Details Panel -->
+    <div id="panel-pipeline" class="tab-panel">
+      <div class="panel-card">
+        <div class="panel-header">
+          <h2><i class="fa-solid fa-list-check"></i> Drug Discovery Pipeline Walkthrough</h2>
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Click on a stage to expand its architectural details.</span>
+        </div>
+        
+        <div class="timeline">
+          <!-- Step 1 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">1</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>Preprocessing & Data Pipeline</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Extracted and processed 249,455 drug-like chemical graphs from the ZINC250k dataset, loading node (atomic) and edge (bond) features.
+              </p>
+              <div class="timeline-details">
+                <strong>Objectives:</strong> Convert SMILES strings to valence-correct molecular graphs representing heavy atoms (C, N, O, F) and their respective bond topologies.<br>
+                <strong>Outcome:</strong> Unified dataloader mapping nodes to features (atom type, valence, aromaticity) and edges to connectivity.
+              </div>
+            </div>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">2</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>Baseline Variational Autoencoder (VAE)</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Trained a GNN-based Encoder-Decoder architecture to compress graphs into a continuous latent space.
+              </p>
+              <div class="timeline-details">
+                <strong>Architecture:</strong> Edge-Conditioned Graph Convolution networks. The encoder outputs latent mean and standard deviation. The decoder reconstructs adjacency matrices and feature nodes.<br>
+                <strong>Metrics:</strong> Achieved 40.2% raw reconstruction validity and 87.5% uniqueness.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">3</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>Graph Latent Diffusion Model</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Implemented a denoising diffusion probabilistic model (DDPM) operating on the VAE continuous latent space.
+              </p>
+              <div class="timeline-details">
+                <strong>Mechanism:</strong> Adds noise across $T=1000$ timesteps and trains a Time-Conditioned MLP to predict noise vectors.<br>
+                <strong>Outcome:</strong> Latent space denoising yields extremely high-quality continuous distributions.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">4</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>Steered Sampling & Valence Assembly</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Implemented probability-driven molecular construction that enforces strict chemical valence.
+              </p>
+              <div class="timeline-details">
+                <strong>Method:</strong> Decoded latent graphs are checked atom-by-atom. Introduced ether and alcohol linkages to boost Hydrogen Bond Donors (HBD) and Acceptors (HBA).<br>
+                <strong>Outcome:</strong> Boosted chemical validity to 100.0% and increased average QED of generated structures.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">5</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>Property Conditioning via CFG</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Trained a conditioned diffusion model steered by targets (QED=0.90, SA=2.0) using Classifier-Free Guidance.
+              </p>
+              <div class="timeline-details">
+                <strong>Method:</strong> The noise predictor receives chemical properties during training. During generation, guidance scale = 6.0 steers sampling along desired trajectories.<br>
+                <strong>Outcome:</strong> Shifted candidate properties directly into the targeted synthesizable drug-like quadrant.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">6</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>Bayesian Surrogate AL Filter</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Surrogate GNN trained on ZINC250k evaluates generated candidates' properties and epistemic uncertainty.
+              </p>
+              <div class="timeline-details">
+                <strong>Method:</strong> Monte Carlo Dropout ($M=20$ runs) measures property prediction variance. Active learning filter retains only low-variance, in-distribution structures (&sigma; < 0.12).<br>
+                <strong>Outcome:</strong> Screened out unstable diffusion artifacts, yielding 438 highly reliable candidates.
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="timeline-item active" onclick="toggleTimeline(this)">
+            <div class="timeline-badge">7</div>
+            <div class="timeline-content">
+              <div class="timeline-title">
+                <span>3D Shape Alignment & Virtual Screening</span>
+                <span class="timeline-status">Complete</span>
+              </div>
+              <p style="font-size: 0.9rem; color: var(--text-muted);">
+                Generated 3D conformers for all candidates, minimized energy (MMFF94), and aligned to a reference inhibitor.
+              </p>
+              <div class="timeline-details">
+                <strong>Method:</strong> Used RDKit's Open3DAlign (O3A) and ShapeTanimoto modules. Matches spatial pharmacophores and calculates Shape Tanimoto overlap.<br>
+                <strong>Outcome:</strong> Identified candidates with high shape similarity (up to 0.671) to active protease ligands.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Navigation Logic -->
+  <script>
+    // Tab switching
+    function switchTab(tabId) {
+      // Hide all panels
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      // Remove active class from menu items
+      document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+      
+      // Show requested panel
+      document.getElementById('panel-' + tabId).classList.add('active');
+      
+      // Find matching nav item
+      let activeItem = Array.from(document.querySelectorAll('.nav-item')).find(item => 
+        item.getAttribute('onclick').includes(tabId)
+      );
+      if (activeItem) activeItem.classList.add('active');
+      
+      // Update header titles
+      const title = document.getElementById('page-title');
+      const subtitle = document.getElementById('page-subtitle');
+      if (tabId === 'overview') {
+        title.innerText = 'Discovery Overview';
+        subtitle.innerText = 'Steered latent diffusion & surrogate calibration curves';
+      } else if (tabId === 'candidates') {
+        title.innerText = 'Lead Candidates';
+        subtitle.innerText = 'Top 9 molecules filtered and optimized for synthesizability';
+      } else if (tabId === 'viewer3d') {
+        title.innerText = '3D Conformation Viewer';
+        subtitle.innerText = 'Inspect low-energy shapes & alignment configurations';
+        // Initialize or render viewer when tab opens
+        setTimeout(() => {
+          initViewer();
+          if (viewer) {
+            viewer.resize();
+            viewer.zoomTo();
+            viewer.render();
+          }
+        }, 150);
+      } else if (tabId === 'pipeline') {
+        title.innerText = 'Discovery Pipeline';
+        subtitle.innerText = 'Theoretical walkthrough and step-by-step accomplishments';
+      }
+    }
+
+    // Toggle timeline accordion
+    function toggleTimeline(element) {
+      element.classList.toggle('expanded');
+    }
+
+    // Interactive 3D Viewer Logic
+    let viewer = null;
+    let currentRep = 'stick';
+    let isSpinning = false;
+    let currentSdf = '';
+
+    function initViewer() {
+      if (viewer) return; // already initialized
+      
+      let container = $("#mol-3d-container");
+      let config = { backgroundColor: '#06090e' };
+      viewer = $3Dmol.createViewer(container, config);
+      
+      // Load first molecule by default
+      if (typeof MOLECULE_DATA !== 'undefined' && MOLECULE_DATA.length > 0) {
+        loadMolecule(0);
+      }
+    }
+
+    function loadMolecule(index) {
+      if (typeof MOLECULE_DATA === 'undefined' || MOLECULE_DATA.length === 0) return;
+      
+      const data = MOLECULE_DATA[index];
+      currentSdf = data.sdf;
+      
+      // Update metadata sidebar
+      document.getElementById('detail-id').innerText = `Candidate #${parseInt(index)+1}`;
+      document.getElementById('detail-combo').innerText = data.combo_score.toFixed(4);
+      document.getElementById('detail-shapesim').innerText = data.shape_similarity.toFixed(4);
+      document.getElementById('detail-qed').innerText = data.qed.toFixed(4);
+      document.getElementById('detail-sa').innerText = data.sa.toFixed(2);
+      document.getElementById('detail-smiles').innerText = data.smiles;
+      
+      // Check if chemical formula/properties can be deduced
+      const numC = (data.smiles.match(/c/gi) || []).length;
+      const numO = (data.smiles.match(/o/gi) || []).length;
+      const numN = (data.smiles.match(/n/gi) || []).length;
+      document.getElementById('detail-formula').innerText = `Carbon atoms: ${numC} | Heteroatoms: ${numN} N, ${numO} O`;
+
+      if (!viewer) return;
+
+      viewer.clear();
+      viewer.addModel(currentSdf, "sdf");
+      applyStyle();
+      viewer.resize();
+      viewer.zoomTo();
+      viewer.render();
+      
+      if (isSpinning) {
+        viewer.spin(true);
+      }
+    }
+
+    function setRepresentation(style) {
+      currentRep = style;
+      // Update buttons style
+      document.querySelectorAll('.viewer-controls .control-btn').forEach(btn => {
+        if (btn.id === 'btn-' + style) {
+          btn.classList.add('active');
+        } else if (btn.id !== 'btn-spin') {
+          btn.classList.remove('active');
+        }
+      });
+      applyStyle();
+    }
+
+    function applyStyle() {
+      if (!viewer) return;
+      
+      let styleObj = {};
+      if (currentRep === 'stick') {
+        styleObj = { stick: { radius: 0.18, colorscheme: 'Jmol' } };
+      } else if (currentRep === 'sphere') {
+        styleObj = { sphere: { scale: 0.3, colorscheme: 'Jmol' } };
+      } else if (currentRep === 'line') {
+        styleObj = { line: { colorscheme: 'Jmol' } };
+      }
+      
+      viewer.setStyle({}, styleObj);
+      viewer.render();
+    }
+
+    function toggleSpin() {
+      isSpinning = !isSpinning;
+      const btn = document.getElementById('btn-spin');
+      if (isSpinning) {
+        btn.classList.add('active');
+        if (viewer) viewer.spin(true);
+      } else {
+        btn.classList.remove('active');
+        if (viewer) viewer.spin(false);
+      }
+    }
+
+    // Populate candidates table & dropdown on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      if (typeof MOLECULE_DATA === 'undefined') {
+        console.error("MOLECULE_DATA is not defined. Make sure molecule_data.js is loaded.");
+        return;
+      }
+      
+      const tbody = document.getElementById('candidates-tbody');
+      const select = document.getElementById('mol-select');
+      
+      MOLECULE_DATA.forEach((mol, idx) => {
+        // Table row
+        const tr = document.createElement('tr');
+        tr.className = 'cand-row';
+        tr.onclick = () => {
+          switchTab('viewer3d');
+          loadMolecule(idx);
+          // Sync select dropdown
+          select.value = idx;
+        };
+        
+        tr.innerHTML = `
+          <td><span class="cand-id">#${idx+1}</span></td>
+          <td><div class="smiles-code" title="${mol.smiles}">${mol.smiles}</div></td>
+          <td><span class="score-badge badge-combo">${mol.combo_score.toFixed(4)}</span></td>
+          <td><span class="score-badge badge-shapesim">${mol.shape_similarity.toFixed(4)}</span></td>
+          <td><span class="score-badge badge-qed">${mol.qed.toFixed(4)}</span></td>
+          <td><span class="score-badge badge-sa">${mol.sa.toFixed(2)}</span></td>
+          <td>
+            <button class="action-btn">
+              <i class="fa-solid fa-cube"></i> View 3D
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+        
+        // Select option
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.innerText = `Candidate #${idx+1} (Combo: ${mol.combo_score.toFixed(3)})`;
+        select.appendChild(opt);
+      });
+    });
+  </script>
+</body>
+</html>

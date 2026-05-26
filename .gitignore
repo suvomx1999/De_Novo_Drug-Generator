@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# PyTorch models and tensors
+*.pt
+*.pth
+
+# Datasets
+*.csv
+
+# OS
+.DS_Store
+
+# Test / Debug files
+test3d.html
+test_inline.html
+fix_inline.py
